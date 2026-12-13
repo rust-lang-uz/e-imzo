@@ -31,15 +31,9 @@ impl EIMZO<Disconnected> {
 }
 
 impl EIMZO<Connected> {
-    /// Информацио о версии JVM
+    /// Launches menu window in GUI
     /// doc: https://127.0.0.1:64443/apidoc.html#app.show_menu
-    ///
-    /// ```
-    /// use e_imzo::EIMZO;
-    ///
-
-    /// ```
-    pub fn show_menu(&mut self) -> Result<(), error::EIMZOError> {
+    pub fn show_menu(&mut self) -> Result<(), Error> {
         let cmd: serde_json::Value = json!({
             "plugin"    :"app",
             "name"      :"show_menu",
@@ -62,7 +56,7 @@ impl EIMZO<Connected> {
     ///     Err(e) => println!("{e}"),
     /// }
     /// ```
-    pub fn get_jvm_version(&mut self) -> Result<String, error::EIMZOError> {
+    pub fn get_jvm_version(&mut self) -> Result<String, Error> {
         let cmd: serde_json::Value = json!({
             "plugin"    :"app",
             "name"      :"get_jvm_version",
@@ -88,7 +82,7 @@ impl EIMZO<Connected> {
     /// let mut eimzo = e_imzo::EIMZO::new().unwrap();
     /// eimzo.change_ui_lang("uz").unwrap()
     /// ```
-    pub fn change_ui_lang<T>(&mut self, lang: T) -> Result<(), error::EIMZOError>
+    pub fn change_ui_lang<T>(&mut self, lang: T) -> Result<(), Error>
     where
         T: AsRef<str> + serde::Serialize,
     {
@@ -133,7 +127,7 @@ impl EIMZO<Connected> {
     ///    Err(e) => println!("{e}"),
     /// }
     /// ```
-    pub fn list_all_certificates(&mut self) -> Result<Vec<Certificate>, error::EIMZOError> {
+    pub fn list_all_certificates(&mut self) -> Result<Vec<Certificate>, Error> {
         let cmd: serde_json::Value = json!({
             "plugin": "pfx",
             "name": "list_all_certificates",
