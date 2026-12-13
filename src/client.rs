@@ -75,7 +75,7 @@ impl Client<Disconnected> {
 }
 
 impl Client<Connected> {
-    pub fn send_and_wait(&mut self, message: Message) -> Result<Message, error::EIMZOError> {
+    pub fn send_and_wait(&mut self, message: Message) -> Result<Message> {
         self.socket.send(message)?;
 
         loop {
