@@ -7,7 +7,7 @@ pub mod prelude;
 mod tests;
 
 // Public re-exports
-pub use error::{EIMZOError as Error, Result};
+pub use error::Result;
 
 use chrono::{Local, NaiveDateTime};
 use client::{Client, Connected, Disconnected};
